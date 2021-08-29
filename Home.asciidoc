@@ -1,6 +1,45 @@
-Lorem ipsum
+This pages contain the documentation for the BSI CX design build.
+
+[[requirements]]
+== Requirements
+
+To use this package you have to fulfill the following requirements:
+
+* Supported operating systems: Windows, Mac and Linux
+* link:https://nodejs.org/[Node.js] >= 14.17.5
+* link:https://nodejs.org/[NPM] >= 6.14.14
+* A code editor e.g. link:https://code.visualstudio.com/[Visual Studio Code], link:https://www.jetbrains.com/idea/[IntelliJ] or link:https://www.jetbrains.com/webstorm/[Web Storm]
+
+[[installation]]
+== Installation
+
+This section describes the steps to install the package as NPM dependency.
+If you are interested in contributing to this project, please consider the chapter about link:./Contributing#installation[contributing to this project].
+
+To install and use this package check first you fulfill the minimal <<requirements, requirements>>.
+In order to install the package navigate to your project's root folder (where your `package.json` is located and execute the following command:
+
+[bash]
+----
+npm install --save-dev github:bsi-software/bsi-cx-design-build#semver:^1.0.0
+----
+
+This will install the package and all its dependencies.
+Your `package.json` should contain the following `devDependencies` afterwards:
+
+[json]
+----
+{
+  ....
+  "devDependencies": {
+    ....
+    "@bsi-cx/design-build": "github:bsi-software/bsi-cx-design-build#semver:^1.0.0"
+    ....
+  }
+  ....
+}
+----
 
 [[first-steps]]
 == First Steps
 
-Lorem ipsum
