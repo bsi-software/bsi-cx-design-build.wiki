@@ -1,4 +1,0 @@
-[[limitations]]
-== Limitations
-
-Lorem ipsum

@@ -1,12 +1,6 @@
 This pages contain the documentation for the BSI CX design build.
-// TODO
 
-[[authors]]
-== Authors
-
+## Authors
 * Oliver Fabel
 
-[[disclaimer]]
-== Disclaimer
-
-// TODO
+## Disclaimer
