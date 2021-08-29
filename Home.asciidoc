@@ -1,1 +1,6 @@
-Welcome to the bsi-cx-design-build wiki!
+Lorem ipsum
+
+[[first-steps]]
+== First Steps
+
+Lorem ipsum
