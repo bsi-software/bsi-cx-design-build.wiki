@@ -6,7 +6,7 @@ This chapter describes the minimal requirements to install and use this package.
 To use this package you have to fulfill the following requirements:
 
 * Supported operating systems: Windows, Mac and Linux
-* link:https://nodejs.org/[Node.js^] >= 14.17.5
+* link:https://nodejs.org/["Node.js",window=_blank] >= 14.17.5
 * link:https://nodejs.org/[NPM^] >= 6.14.14
 * A code editor e.g. link:https://code.visualstudio.com/[Visual Studio Code^], link:https://www.jetbrains.com/idea/[IntelliJ] or link:https://www.jetbrains.com/webstorm/[Web Storm^]
 
