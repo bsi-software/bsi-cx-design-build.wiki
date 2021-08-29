@@ -4,6 +4,83 @@ If you don't want to start from scratch we recommend the link:https://github.com
 [[folder-structure]]
 == Folder Structure
 
+The following folder structure is recommended:
+
+//cmd: tree /F | clip
+[plain]
+----
+./
+│   .gitignore
+│   package-lock.json
+│   package.json
+│   webpack.config.js
+│
+├───.git
+│       ...
+│
+├───dist
+├───node_modules
+│       ...
+│
+└───templates
+    └───landingpage
+        │   design.js
+        │   design.twig
+        │   preview.png
+        │   preview.twig
+        │   properties.js
+        │   styles.less
+        │
+        ├───content-elements
+        │   └───content
+        │       └───text
+        │               index.js
+        │               styles.less
+        │               template.twig
+        │
+        ├───modules
+        │       main.js
+        │
+        └───static
+                header.jpg
+----
+
+=== Files and Folders in the Project Root
+
+webpack.config.js:: The webpack configuration file.
+This file is **mandatory**.
+.git:: The GIT folder.
+Make sure your project is under version control.
+dist:: This folder will contain the build artifacts.
+It is recommended to exclude this folder from git.
+You don't have to create this folder, Webpack will do it for you.
+node_modules:: Your project's NPM dependencies will be placed in this folder.
+templates:: The source code for your design templates should be placed in this folder.
+In this example, there is only a design for a landingpage.
+A sub folder in the `templates` folder is called _template root_.
+
+=== Files and Folders in a Template Root
+
+design.js:: This file is **mandatory** and contains a CommonJS module, exporting the structure of your design.
+This will result in the `design.json` file (or `design.properties`, if you use the legacy format).
+design.twig:: This file is **mandatory** and contains the HTML frame of the template and will result in the `design.html` file in the `dist` folder.
+preview.twig:: This file is **mandatory** and is used to generate the preview of your design and will result in the `preview.html` file in the `dist` folder.
+properties.js:: This file is _optional_ and contains a CommonJs module, exporting the properties object.
+styles.less:: This file is _optional_ and contains your common CSS styles.
+You have to require this file in your `design.js`.
+content-elements:: This folder contains your content elements, organized in content element group folders.
+A folder containing a content element is called _content element root_.
+modules:: This folder contains your Java Script modules and is called _modules root_.
+static:: This folder contains your static assets (e.g. images, plain CSS or simple Java Script files).
+
+=== Files in a Content Element Root
+
+index.js:: This file contains the definition of your content element as a CommonJs module.
+styles.less:: This file can contain the CSS styles for your content element.
+You have to require this file in your content element's `index.js`.
+template.twig:: This file contains the template of your content element.
+You have to require this file in your content element's `index.js`.
+
 [[configuration]]
 == Configuration
 
