@@ -1,0 +1,11 @@
+This section describes the first steps to create a design for BSI CX from scratch using this package.
+If you don't want to start from scratch we recommend the link:https://github.com/bsi-software/bsi-cx-scaffold-design[scaffold design^].
+
+[[folder-structure]]
+== Folder Structure
+
+[[configuration]]
+== Configuration
+
+Since this package uses link:https://webpack.js.org/[Webpack^] under the hood, we have to create a `webpack.config.js` file.
+It is recommended to place this file at the root of your project folder.

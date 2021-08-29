@@ -1,9 +1,18 @@
 # [[Home]]
 
-* [[Requirements|Home#requirements]]
-* [[Installation|Home#installation]]
-* [[First Steps|Home#first-steps]]
+* [[Authors|Home#authors]]
+* [[Disclaimer|Home#disclaimer]]
 
-# [[Usage]]
+# [[Installation]]
+
+* [[Requirements|Installation#requirements]]
+* [[Installation|Installation#installation]]
+
+# [[First Steps]]
+
+* [[Folder Structure|First Steps#folder-structure]]
+* [[Configuration|First Steps#configuration]]
+
+# [[Configuration]]
 
 # [[Contributing]]
