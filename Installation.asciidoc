@@ -24,7 +24,7 @@ If you are interested in contributing to this project, please consider the chapt
 To install and use this package check first you fulfill the minimal <<requirements, requirements>>.
 In order to install the package navigate to your project's root folder (where your `package.json` is located and execute the following command:
 
-[bash]
+[source,bash]
 ----
 npm install --save-dev github:bsi-software/bsi-cx-design-build#semver:^1.0.0
 ----
@@ -32,7 +32,7 @@ npm install --save-dev github:bsi-software/bsi-cx-design-build#semver:^1.0.0
 This will install the package and all its required dependencies.
 Your `package.json` should contain the following `devDependencies` afterwards:
 
-[json]
+[source,json]
 ----
 "@bsi-cx/design-build": "github:bsi-software/bsi-cx-design-build#semver:^1.0.0"
 ----
