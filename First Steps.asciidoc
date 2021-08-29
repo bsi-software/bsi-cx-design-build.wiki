@@ -245,25 +245,15 @@ Take a look at the following table for the supported template formats in BSI CX:
 |===
 |Version |HTML |Handlebars
 
-|**Studio 1.0**
-|Landingpage, E-Mail
-|-
+|**Studio 1.0** |Landingpage, E-Mail |-
 
-|**Studio 1.1**
-|Landingpage, E-Mail
-|-
+|**Studio 1.1** |Landingpage, E-Mail |-
 
-|**Studio 1.2**
-|Landingpage, E-Mail
-|-
+|**Studio 1.2** |Landingpage, E-Mail |-
 
-|**BSI CX 1.3**
-|Landingpage, E-Mail, Website
-|Website
+|**BSI CX 1.3** |Landingpage, E-Mail, Website |Website
 
-|**BSI CX 22.0**
-|Landingpage, E-Mail, Website
-|Landingpage, E-Mail, Website
+|**BSI CX 22.0** |Landingpage, E-Mail, Website |Landingpage, E-Mail, Website
 |===
 
 To give the design build a hint in what format a template should result you can use the following file extensions:
