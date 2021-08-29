@@ -13,7 +13,7 @@
 * [[Folder Structure|First Steps#folder-structure]]
 * [[Configuration|First Steps#configuration]]
 * [[Design Specification|First Steps#design-specification]]
-* [[Templates|First Steps#templates]]
+* [[Templates|First Steps#templates-1]]
 
 # [[Configuration]]
 
