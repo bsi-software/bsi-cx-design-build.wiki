@@ -118,3 +118,10 @@ module.exports = WebpackConfigBuilder.fromConfigs(
 ## Change the Development Server Port
 To change the development server port you can pass a TCP port number to the `withDevServerPort` method.
 If you configure multiple templates to build, only the first configuration will be considered.
+
+## Add Webpack Rules and Plugins
+It is possible to add your own rules and plugins to the Webpack configuration of your build.
+To do so use the `withWebpackRules` and `withWebpackPlugins` methods.
+Be aware, that this can clash with the existing rules and plugins and lead to a broken build.
+
+## 

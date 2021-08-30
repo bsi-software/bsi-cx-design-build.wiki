@@ -312,7 +312,7 @@ To run the build open a new terminal session and navigate to the project root fo
 Now execute the following command:
 
 ```shell script
-npx webpack --config webpack.config.js --mode production
+npx webpack --config webpack.config.js --mode production --progress
 ```
 
 It is recommended to create some NPM scripts for the build commands.
@@ -322,7 +322,7 @@ It is possible to start a file watcher, which rebuilds your design whenever one 
 To do so, run the following command:
 
 ```shell script
-npx webpack --config webpack.config.js --mode production --watch
+npx webpack --config webpack.config.js --mode production --watch --progress
 ```
 
 ### Start the Development Server
@@ -330,7 +330,7 @@ For better testing experience, a development web server is available.
 In order to start the server, run the following command in your terminal:
 
 ```shell script
-npx webpack serve --config webpack.config.js --mode production
+npx webpack serve --config webpack.config.js --mode production --progress
 ```
 
 By default, the development server is reachable on [http://localhost:9000/](http://localhost:9000/).
