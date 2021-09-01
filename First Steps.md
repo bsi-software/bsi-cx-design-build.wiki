@@ -28,6 +28,9 @@ The following folder structure is recommended:
         │   properties.js
         │   styles.less
         │
+        ├───assets
+        │       file.pdf
+        │
         ├───content-elements
         │   └───content
         │       ├───title
@@ -107,6 +110,10 @@ This file is _optional_ and contains a CommonJs module, exporting the properties
 #### styles.less
 
 This file is _optional_ and contains your common CSS styles. You have to require this file in your `design.js`.
+
+#### assets
+
+This folder is _optional_ and contains additional files to copy to your resulting ZIP file.
 
 #### content-elements
 

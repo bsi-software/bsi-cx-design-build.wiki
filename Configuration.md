@@ -1,8 +1,9 @@
 This chapter describes in detail what configuration options you have to configure your build.
 
 ## Build Multiple Templates
-It is possible to configure and build multiple templates in one `webpack.config.js` file.
-Take a look at the following example:
+
+It is possible to configure and build multiple templates in one `webpack.config.js` file. Take a look at the following
+example:
 
 ```javascript
 const path = require('path');
@@ -27,8 +28,10 @@ module.exports = WebpackConfigBuilder.fromConfigs(
 ```
 
 ## Legacy Design Format
-You can build templates in the legacy design format by configuring the target version.
-To do so use the `withTargetVersion` method on the `BuildConfig` object and pass your desired CX version by using one of the available `Version` constants.
+
+You can build templates in the legacy design format by configuring the target version. To do so use
+the `withTargetVersion` method on the `BuildConfig` object and pass your desired CX version by using one of the
+available `Version` constants.
 
 ```javascript
 const path = require('path');
@@ -48,9 +51,10 @@ module.exports = WebpackConfigBuilder.fromConfigs(
 You can also specify the design type by passing a `DesignType` constant to the `withDesignType` method.
 
 ## Hash ZIP Files
-By default, the build creates ZIP files in the `dist` folder in the following format: `landingpage-1.0.0-84eae.zip`.
-The suffix `84eae` is always five characters long and changes on each build.
-If you want to disable this behaviour you can disable it by passing `false` to the `withHashZipFiles` method.
+
+By default, the build creates ZIP files in the `dist` folder in the following format: `landingpage-1.0.0-84eae.zip`. The
+suffix `84eae` is always five characters long and changes on each build. If you want to disable this behaviour you can
+disable it by passing `false` to the `withHashZipFiles` method.
 
 ```javascript
 const path = require('path');
@@ -66,14 +70,14 @@ module.exports = WebpackConfigBuilder.fromConfigs(
 ```
 
 ## Disable Source Maps
-Source maps are a key requirement when it comes to debugging bundled code.
-That's why the build always creates source maps for all CSS and JavaScript assets.
-Keep in mind that this has a minor performance impact.
-Besides, source maps should not be included in production bundles.
 
-To cope with this requirement, the build always creates two ZIP files: `landingpage-1.0.0-84eae.zip` and `landingpage-1.0.0-dev-dcdbc.zip`.
-The ZIP file with the `dev` infix may is significantly larger and contains also the source maps.
-To disable the source maps generation, you can pass `false` to the `withSourceMapEnabled` method.
+Source maps are a key requirement when it comes to debugging bundled code. That's why the build always creates source
+maps for all CSS and JavaScript assets. Keep in mind that this has a minor performance impact. Besides, source maps
+should not be included in production bundles.
+
+To cope with this requirement, the build always creates two ZIP files: `landingpage-1.0.0-84eae.zip`
+and `landingpage-1.0.0-dev-dcdbc.zip`. The ZIP file with the `dev` infix may is significantly larger and contains also
+the source maps. To disable the source maps generation, you can pass `false` to the `withSourceMapEnabled` method.
 
 ```javascript
 const path = require('path');
@@ -89,14 +93,14 @@ module.exports = WebpackConfigBuilder.fromConfigs(
 ```
 
 ## Bundle JavaScript Modules
-You can configure additional JavaScript modules for your build.
-This is perhaps necessary when you're creating a larger web application based on React or Vue.
-By default, the JavaScript modules are located in the `modules` folder inside your templates root.
-To change the default modules root folder you can pass your desired path to the `withModulesRootPath` method.
+
+You can configure additional JavaScript modules for your build. This is perhaps necessary when you're creating a larger
+web application based on React or Vue. By default, the JavaScript modules are located in the `modules` folder inside
+your templates root. To change the default modules root folder you can pass your desired path to
+the `withModulesRootPath` method.
 
 To add a module configuration you use the `withModules` method and pass one or more `ModuleConfig` objects.
-Each `ModuleConfig` has a name and a path to the entry JavaScript file.
-Take a look at the following example:
+Each `ModuleConfig` has a name and a path to the entry JavaScript file. Take a look at the following example:
 
 ```javascript
 const path = require('path');
@@ -108,7 +112,7 @@ module.exports = WebpackConfigBuilder.fromConfigs(
     .withName('landingpage')
     .withVersion('1.0.0')
     .withRootPath(path.resolve(__dirname, 'templates', 'landingpage'))
-    .withModulesRootPath(path.resolve(__dirname,'..','my-modules'))
+    .withModulesRootPath(path.resolve(__dirname, '..', 'my-modules'))
     .withModules(
       new ModuleConfig()
         .withName('app')
@@ -116,12 +120,68 @@ module.exports = WebpackConfigBuilder.fromConfigs(
 ```
 
 ## Change the Development Server Port
-To change the development server port you can pass a TCP port number to the `withDevServerPort` method.
-If you configure multiple templates to build, only the first configuration will be considered.
+
+To change the development server port you can pass a TCP port number to the `withDevServerPort` method. If you configure
+multiple templates to build, only the first configuration will be considered.
 
 ## Add Webpack Rules and Plugins
-It is possible to add your own rules and plugins to the Webpack configuration of your build.
-To do so use the `withWebpackRules` and `withWebpackPlugins` methods.
-Be aware, that this can clash with the existing rules and plugins and lead to a broken build.
 
-## 
+It is possible to add your own rules and plugins to the Webpack configuration of your build. To do so use
+the `withWebpackRules` and `withWebpackPlugins` methods. **Be aware, that this can clash with the existing rules and
+plugins and lead to a broken build.** More information about rule configuration can be found in
+the [Webpack documentation](https://webpack.js.org/configuration/module/#rule).
+
+## Copy Additional Files
+
+You can configure additional files to copy to your bundle. This will be done by
+the [CopyWebpackPlugin](https://www.npmjs.com/package/copy-webpack-plugin). By default, the plugin is configured to copy
+all files and folders inside the `assets` folder located in your template root. You can also change default folder name
+using the `withCopyAssetsFolderPath` method. But you can also pass additional patterns to the copy plugin constructor.
+Checkout the following example:
+
+````javascript
+const path = require('path')
+
+const {BuildConfig, WebpackConfigBuilder} = require('@bsi-cx/design-build');
+
+module.exports = WebpackConfigBuilder.fromConfigs(
+  new BuildConfig()
+    .withName('landingpage')
+    .withVersion('1.0.0')
+    .withRootPath(path.resolve(__dirname, 'templates', 'landingpage'))
+    .withAdditionalFilesToCopy({
+      from: path.resolve(__dirname, 'files', '**', '*'), // copy from <project root>/files/**/*
+      to: 'files' // copy to <output folder>/files/**/* 
+    })
+);
+````
+
+Be aware, that it is better to reference files to bundle using `require` or the ref loader rather than configure the
+copy plugin. Creating references to files has the advantage, that you don't have to care about correct URLs or file
+names. Webpack will do that for you.
+
+## Copy a Configuration
+
+You can copy existing build configurations. This can be very handy when it comes to reusing and adopting existing build
+configs. To do so, invoke the `clone()` method on a `BuildConfig` object. Checkout the following example:
+
+````javascript
+const path = require('path')
+
+const {BuildConfig, WebpackConfigBuilder, Version, DesignType} = require('@bsi-cx/design-build');
+
+let cxBuildConfig = new BuildConfig()
+  .withName('landingpage-cx')
+  .withVersion('1.0.0')
+  .withTargetVersion(Version.CX_22_0)
+  .withDesignType(DesignType.LANDINGPAGE)
+  .withRootPath(path.resolve(__dirname, 'templates', 'landingpage'));
+
+let legacyBuildConfig = cxBuildConfig.clone()
+  .withName('landingpage-studio')
+  .withTargetVersion(Version.STUDIO_1_1);
+
+module.exports = WebpackConfigBuilder.fromConfigs(cxBuildConfig, legacyBuildConfig);
+````
+
+The example above will produce two designs: One for BSI CX 22.0 and one for BSI Studio 1.1.
