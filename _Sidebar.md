@@ -28,4 +28,12 @@
 * [[Copy Additional Files|Configuration#copy-additional-files]]
 * [[Copy a Configuration|Configuration#copy-a-configuration]]
 
+# [[Design Reference]]
+
+* [[Specification|Design Reference#specification]]
+  * [[Design#Design Reference#design]]
+  * [[Content Element Group#Design Reference#content-element-group]]
+  * [[Content Element#Design Reference#content-element]]
+  * [[Content Element Part#Design Reference#content-element-part]]
+
 # [[Contributing]]

@@ -1,0 +1,168 @@
+This chapter acts as a reference for design creation. It covers all from specification to templating and assets
+management. Be aware, that this chapter does not cover the template features in detail. If you want to know more about
+templating, we refer to the [BSI CX design documentation](https://bsi-software.github.io/bsi-cx-docs/).
+
+## Specification
+
+One mandatory and very important artifact in a design ZIP file is the `design.json` file (or `design.properties` in the
+legacy format). To generate a `design.json` trough this build, you have to place a `design.js` file in your template
+root folder. This has to be a CommonJS module, exporting an object in the required structure.
+
+Here you have two options: Creating the structure by hand or using the builder classes. We recommend you to use the
+builder classes, because you have IntelliSense support while writing your code and don't have to know the exact names of
+all properties.
+
+To create builder objects, you can use the `cx` factory object. Just require the `cx` constant and use the properties to
+create new builder instances of all types.
+
+### Design
+
+The design object specifies the whole design: What content element groups and elements are available, what styles can be
+used, what editor configs are available, and many more. Take a look at the following example:
+
+````javascript
+const {cx, Locale, SchemaVersion} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  .withSchemaVersion(SchemaVersion.V_22_0)
+  .withTitle('BSI Landingpage')
+  .withAuthor('John Doe')
+  .withDate('18.08.2021')
+  .withPreviewImage(require('./preview.png'))
+  .withDefaultLocale(Locale.EN)
+  .withLocales(
+    Locale.EN,
+    Locale.DE,
+    Locale.DE_DE,
+    Locale.DE_CH)
+  .withContentElementGroups(
+    cx.contentElementGroup
+      .withGroupId('content')
+      .withLabel('Content')
+      .withContentElements(
+        require('./content-elements/content/title'),
+        require('./content-elements/content/text')))
+  .withStyleConfigs(
+    require('./styles/background-color'),
+    require('./styles/text-color'))
+  .withHtmlEditorConfigs(
+    require('./html-editor-configs/full'),
+    require('./html-editor-configs/normal'))
+  .withNLS(...require('./nls'));
+````
+
+Since this is proper JavaScript you can take full advantage of all language features. For example, it is a good idea to
+split your design specification into several files and stack them together using `require()`. So it's recommended to
+create a separate folder for each content element, containing the specification, the template, stylesheets and possible
+other element specific assets.
+
+### Content Element Group
+
+Use the `cx` builder factory to create a new content element group builder objects:
+
+````javascript
+module.exports = cx.contentElementGroup
+  .withGroupId('content')
+  .withLabel('Inhalt')
+  .withContentElements(
+    require('./content-elements/content/title'),
+    require('./content-elements/content/text'));
+````
+
+### Content Element
+
+Use the `cx` builder factory to create new content element builder objects:
+
+````javascript
+require('./styles.less');
+
+const {cx, Icon} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  .withElementId('content-title')
+  .withIcon(Icon.HEADING)
+  .withLabel('Title')
+  .withFile(require('./template.hbs.twig'))
+  .withParts(
+    cx.part.plainText
+      .withLabel('Title'));
+````
+
+### Content Element Part
+
+You can also create content element part builder objects using the `cx.part` factory. Take a look at the following
+example:
+
+````javascript
+const {cx, Icon} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  .withElementId('content-image-with-text')
+  .withIcon(Icon.HEADING)
+  .withLabel('Image with Text')
+  .withFile(require('./template.twig'))
+  .withParts(
+    cx.part.image
+      .withLabel('Image'),
+    cx.part.plainText
+      .withLabel('Text'));
+````
+
+Be aware, that the part definitions have to be in the same order they appear in the template markup. In large and
+complex elements, this can be very tricky. To solve this problem, you can give a unique identifier to each part. Set the
+identifier with the `withId` method and use the same identifier as value in the `data-bsi-element-part` attribute in
+your template. **It's strongly recommended using a UUID as unique identifier.** You can always create new UUIDs
+using [duckduckgo.com](https://duckduckgo.com/?q=uuid) or any other UUID generator. Take a look at the following
+example:
+
+````javascript
+module.exports = new ContentElement()
+  .withElementId('content-teaser')
+  .withIcon(Icon.HEADING)
+  .withLabel('Teaser')
+  .withFile(require('./template.hbs.twig'))
+  .withParts(
+    new FormattedTextPart()
+      .withId('22235837-cf9e-49e9-8918-294b22e2854d')
+      .withLabel('Text')
+      .withHtmlEditorConfig(full),
+    new PlainTextPart()
+      .withId('6849e817-c96d-42aa-a0a8-0d2f2410197e')
+      .withLabel('Subtitle'),
+    new PlainTextPart()
+      .withId('cc246a71-e563-412b-9a7e-9c3fc0475f2e')
+      .withLabel('Title'));
+````
+
+The corresponding template to the code snippet above would look like this:
+
+````twig
+<section data-bsi-element="content-teaser" class="element content-teaser">
+  <h1 data-bsi-element-part="cc246a71-e563-412b-9a7e-9c3fc0475f2e">
+    {% verbatim %}{{bsi.nls 'title_'}}{% endverbatim %}
+  </h1>
+  <h2 data-bsi-element-part="6849e817-c96d-42aa-a0a8-0d2f2410197e">
+    {% verbatim %}{{bsi.nls 'subtitle_'}}{% endverbatim %}
+  </h2>
+  <div data-bsi-element-part="22235837-cf9e-49e9-8918-294b22e2854d">
+    {% verbatim %}{{bsi.nls 'text_'}}{% endverbatim %}
+  </div>
+</section>
+````
+
+The rendered template in the design ZIP would then look like this:
+
+````handlebars
+<section data-bsi-element="content-teaser" class="element content-teaser">
+    <h1 data-bsi-element-part="plain-text">
+        {{bsi.nls 'title_'}}
+    </h1>
+    <h2 data-bsi-element-part="plain-text">
+        {{bsi.nls 'subtitle_'}}
+    </h2>
+    <div data-bsi-element-part="formatted-text">
+        {{bsi.nls 'text_'}}
+    </div>
+</section>
+````
+
