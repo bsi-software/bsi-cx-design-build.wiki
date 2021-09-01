@@ -15,7 +15,7 @@ all properties.
 To create builder objects, you can use the `cx` factory object. Just require the `cx` constant and use the properties to
 create new builder instances of all types.
 
-### Design
+## Design
 
 The design object specifies the whole design: What content element groups and elements are available, what styles can be
 used, what editor configs are available, and many more. Take a look at the following example:
@@ -56,7 +56,7 @@ split your design specification into several files and stack them together using
 create a separate folder for each content element, containing the specification, the template, stylesheets and possible
 other element specific assets.
 
-### Content Element Group
+## Content Element Group
 
 Use the `cx` builder factory to create a new content element group builder objects:
 
@@ -69,7 +69,7 @@ module.exports = cx.contentElementGroup
     require('./content-elements/content/text'));
 ````
 
-### Content Element
+## Content Element
 
 Use the `cx` builder factory to create new content element builder objects:
 
@@ -88,7 +88,7 @@ module.exports = cx.contentElement
       .withLabel('Title'));
 ````
 
-### Content Element Part
+## Content Element Part
 
 You can also create content element part builder objects using the `cx.part` factory. Take a look at the following
 example:
@@ -154,15 +154,17 @@ The rendered template in the design ZIP would then look like this:
 
 ````handlebars
 <section data-bsi-element="content-teaser" class="element content-teaser">
-    <h1 data-bsi-element-part="plain-text">
-        {{bsi.nls 'title_'}}
-    </h1>
-    <h2 data-bsi-element-part="plain-text">
-        {{bsi.nls 'subtitle_'}}
-    </h2>
-    <div data-bsi-element-part="formatted-text">
-        {{bsi.nls 'text_'}}
-    </div>
+  <h1 data-bsi-element-part="plain-text">
+    {{bsi.nls 'title_'}}
+  </h1>
+  <h2 data-bsi-element-part="plain-text">
+    {{bsi.nls 'subtitle_'}}
+  </h2>
+  <div data-bsi-element-part="formatted-text">
+    {{bsi.nls 'text_'}}
+  </div>
 </section>
 ````
+
+## Style Configuration
 
