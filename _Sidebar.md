@@ -35,5 +35,6 @@
 [[Content Element Group|Design Reference#content-element-group]]<br/>
 [[Content Element|Design Reference#content-element]]<br/>
 [[Content Element Part|Design Reference#content-element-part]]
+[[Style Configuration|Design Reference#style-configuration]]
 
 # [[Contributing]]

@@ -52,7 +52,7 @@ module.exports = cx.design
 ````
 
 Since this is proper JavaScript you can take full advantage of all language features. For example, it is a good idea to
-split your design specification into several files and stack them together using `require()`. So it's recommended to
+split your design specification into several files and stack them together using `require(file)`. So it's recommended to
 create a separate folder for each content element, containing the specification, the template, stylesheets and possible
 other element specific assets.
 
@@ -168,3 +168,58 @@ The rendered template in the design ZIP would then look like this:
 
 ## Style Configuration
 
+You can create style configuration builder objects using the `cx.style` factory. For the corresponding CSS class objects
+you can use the `cx.cssClass` factory:
+
+````javascript
+const {cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.style
+  .withIdentifier('background-color')
+  .withLabel('Background Color')
+  .withCssClasses(
+    cx.cssClass
+      .withLabel('Black')
+      .withCssClass('black-background'),
+    cx.cssClass
+      .withLabel('Blue')
+      .withCssClass('blue-background'),
+    cx.cssClass
+      .withLabel('Red')
+      .withCssClass('red-background'),
+    cx.cssClass
+      .withLabel('White')
+      .withCssClass('white-background'));
+````
+
+To apply a style configuration to a content element, just use the `withStyleConfigs(...styleConfigs)` method on the
+content element builder object:
+
+````javascript
+const {cx, Icon} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  .withElementId('content-title')
+  .withIcon(Icon.HEADING)
+  .withLabel('Title')
+  .withStyleConfigs(
+    require('../../../styles/text-color'),
+    require('../../../styles/background-color'))
+  .withFile(require('./template.hbs.twig'))
+  .withParts(
+    cx.part.plainText
+      .withLabel('Title'));
+````
+
+Be aware, that you also must register the style configuration in the design specification builder object:
+
+````javascript
+const {cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  // ...
+  .withStyleConfigs(
+    require('./styles/background-color'),
+    require('./styles/text-color'))
+  // ...
+````
