@@ -41,4 +41,8 @@
 [[Translations|Design Reference#translations]]<br/>
 [[Using Raw Values|Design Reference#using-raw-values]]
 
+# [[Troubleshooting]]
+
+[[Feature Matrix|Troubleshooting#feature-matrix]]
+
 # [[Contributing]]
