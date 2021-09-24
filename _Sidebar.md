@@ -31,15 +31,15 @@
 # [[Design Reference]]
 
 [[Specification|Design Reference#specification]]<br/>
-&nbsp;&nbsp;[[Design|Design Reference#design]]<br/>
-&nbsp;&nbsp;[[Content Element Group|Design Reference#content-element-group]]<br/>
-&nbsp;&nbsp;[[Content Element|Design Reference#content-element]]<br/>
-&nbsp;&nbsp;[[Content Element Part|Design Reference#content-element-part]]<br/>
-&nbsp;&nbsp;[[Style Configuration|Design Reference#style-configuration]]<br/>
-&nbsp;&nbsp;[[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
-&nbsp;&nbsp;[[Websites|Design Reference#websites]]<br/>
-&nbsp;&nbsp;[[Translations|Design Reference#translations]]<br/>
-&nbsp;&nbsp;[[Using Raw Values|Design Reference#using-raw-values]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Design|Design Reference#design]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Content Element Group|Design Reference#content-element-group]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Content Element|Design Reference#content-element]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Content Element Part|Design Reference#content-element-part]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Style Configuration|Design Reference#style-configuration]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Websites|Design Reference#websites]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Translations|Design Reference#translations]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Using Raw Values|Design Reference#using-raw-values]]
 
 # [[Troubleshooting]]
 
