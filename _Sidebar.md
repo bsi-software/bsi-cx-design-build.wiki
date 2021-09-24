@@ -37,6 +37,8 @@
 [[Content Element Part|Design Reference#content-element-part]]<br/>
 [[Style Configuration|Design Reference#style-configuration]]<br/>
 [[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
+[[Websites|Design Reference#websites]]<br/>
+[[Translations|Design Reference#translations]]<br/>
 [[Using Raw Values|Design Reference#using-raw-values]]
 
 # [[Contributing]]
