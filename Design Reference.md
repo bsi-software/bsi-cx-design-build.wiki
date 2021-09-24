@@ -460,3 +460,25 @@ module.exports = cx.design
 ````
 
 ## Properties
+
+To parameterize your design build, it is possible to pass properties to your underlying design. The properties will be
+available inside your stylesheets (Less, Sass) and twig templates during the build process. The properties file itself
+is a simple CommonJS module, exporting a plain Java Script object with keys and values. Of course, the values can also
+be nested objects.
+
+````javascript
+const {css} = require('@bsi-cx/design-build');
+
+module.exports = {
+  build: Date.now(),
+  contact: require('./contact'),
+  styles: {
+    secondaryColor: css.color('#abc'),
+    primaryColor: '#ff00ff',
+    background: css.url(__dirname, 'content-elements', 'content', 'title', 'placeholder.png'),
+    foreground: css.dataUri(__dirname, 'content-elements', 'content', 'title', 'placeholder.png'),
+    flag: true,
+    margin: '10px'
+  }
+};
+````
