@@ -6,7 +6,7 @@ this guide first, befor you try find help elsewhere.
 The following feature matrix should give a quick overview about BSI CX and the available features:
 
 | | Landingpages | E-Mails | Websites | Style Configs | Editor Configs | Format |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Studio 1.0** | yes | yes | no | yes | no |  legacy |
 | **Studio 1.1** | yes | yes | no | yes | no |  legacy | 
 | **Studio 1.2** | yes | yes | no | yes | yes | legacy | 

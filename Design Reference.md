@@ -1,6 +1,8 @@
 This chapter acts as a reference for design creation. It covers all from specification to templating and assets
 management. Be aware, that this chapter does not cover the template features in detail. If you want to know more about
 templating, we refer to the [BSI CX design documentation](https://bsi-software.github.io/bsi-cx-docs/).
+For a quick overview about what features you can use in which version of BSI CX you can checkout the 
+[[feature matrix|Troubleshooting#feature-matrix]].
 
 ## Specification
 
