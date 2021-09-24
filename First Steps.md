@@ -187,9 +187,6 @@ require('./styles.less');
 
 const {cx, Locale, SchemaVersion} = require('@bsi-cx/design-build');
 
-/**
- * @type {Design}
- */
 module.exports = cx.design
   .withSchemaVersion(SchemaVersion.V_22_0)
   .withTitle('Landingpage')

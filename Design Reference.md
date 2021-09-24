@@ -116,20 +116,22 @@ using [duckduckgo.com](https://duckduckgo.com/?q=uuid) or any other UUID generat
 example:
 
 ````javascript
-module.exports = new ContentElement()
+const {cx, Icon} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
   .withElementId('content-teaser')
   .withIcon(Icon.HEADING)
   .withLabel('Teaser')
   .withFile(require('./template.hbs.twig'))
   .withParts(
-    new FormattedTextPart()
+    cx.part.formattedText
       .withId('22235837-cf9e-49e9-8918-294b22e2854d')
       .withLabel('Text')
       .withHtmlEditorConfig(full),
-    new PlainTextPart()
+    cx.part.plainText
       .withId('6849e817-c96d-42aa-a0a8-0d2f2410197e')
       .withLabel('Subtitle'),
-    new PlainTextPart()
+    cx.part.plainText
       .withId('cc246a71-e563-412b-9a7e-9c3fc0475f2e')
       .withLabel('Title'));
 ````
@@ -211,19 +213,6 @@ module.exports = cx.contentElement
       .withLabel('Title'));
 ````
 
-Be aware, that you also must register the style configuration in the design specification builder object:
-
-````javascript
-const {cx} = require('@bsi-cx/design-build');
-
-module.exports = cx.design
-  // ...
-  .withStyleConfigs(
-    require('./styles/background-color'),
-    require('./styles/text-color'))
-  // ...
-````
-
 ## HTML Editor Configuration
 
 You can define a HTML editor configuration for the `formatted-text` content element part by using the
@@ -272,7 +261,7 @@ To apply the configuration to a `formatted-text` content element part, you can u
 method on the desired content element part builder object:
 
 ````javascript
-const {Icon} = require('@bsi-cx/design-build');
+const {Icon, cx} = require('@bsi-cx/design-build');
 
 module.exports = cx.contentElement
   .withElementId('Text')
@@ -285,15 +274,41 @@ module.exports = cx.contentElement
       .withHtmlEditorConfig(require('../../../html-editor-configs/extended')));
 ````
 
-Be aware, that you also must register your HTML editor configuration in the design specification builder object:
+## Using Raw Values
+
+Most of the `with...` methods also have a `withRaw...` pendant. Using the _raw_ method allows you to set a property
+without the use of any builder objects. This may can be useful if you want to use custom or bleeding edge features.
+Be aware, that if you decide to set a raw value, you can't use any builder objects inside the structure of that 
+raw value (a workaround for this would be invoking the `build()` method on the nested builder object).
+
+The following example illustrates the use of raw values for styles and HTML editor configurations:
+
+````javascript
+const {Icon, cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  .withElementId('Text')
+  .withIcon(Icon.TEXT)
+  .withLabel('Text')
+  .withFile(require('./template.hbs.twig'))
+  .withRawStyleConfigs('background-color','text-color')
+  .withParts(
+    cx.part.formattedText
+      .withLabel('Text')
+      .withRawHtmlEditorConfig('full'));
+````
+
+Be aware, that you also must register your style and HTML editor configurations in the design specification builder object:
 
 ````javascript
 const {cx} = require('@bsi-cx/design-build');
 
 module.exports = cx.design
   // ...
+  .withStyleConfigs(
+    require('./styles/background-color'),
+    require('./styles/text-color'))
   .withHtmlEditorConfigs(
-    require('./html-editor-configs/full'),
-    require('./html-editor-configs/normal'))
+    require('./html-editor-configs/full'))
   // ...
 ````

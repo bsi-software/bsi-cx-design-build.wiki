@@ -36,6 +36,7 @@
 [[Content Element|Design Reference#content-element]]<br/>
 [[Content Element Part|Design Reference#content-element-part]]<br/>
 [[Style Configuration|Design Reference#style-configuration]]<br/>
-[[HTML Editor Configuration|Design Reference#html-editor-configuration]]
+[[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
+[[Using Raw Values|Design Reference#using-raw-values]]
 
 # [[Contributing]]
