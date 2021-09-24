@@ -194,6 +194,21 @@ module.exports = cx.style
       .withCssClass('white-background'));
 ````
 
+There is also a shortcut available to create a style configuration. The above configuration could be simplified using
+the `cx.h` helper factory:
+
+````javascript
+const {cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.h.style(
+  'background-color',
+  'Background Color',
+  cx.h.cssClass('black-background','Black'),
+  cx.h.cssClass('blue-background','Blue'),
+  cx.h.cssClass('red-background','Red'),
+  cx.h.cssClass('white-background','White'));
+````
+
 To apply a style configuration to a content element, just use the `withStyleConfigs(...styleConfigs)` method on the
 content element builder object:
 
@@ -272,6 +287,135 @@ module.exports = cx.contentElement
     cx.part.formattedText
       .withLabel('Text')
       .withHtmlEditorConfig(require('../../../html-editor-configs/extended')));
+````
+
+## Websites
+
+The following example illustrates how you can configure a website:
+
+````javascript
+const {cx, Locale, SchemaVersion} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  // ...
+  .withWebsite(
+    cx.website
+      .withMaxNavigationLevel(2)
+      .withIncludes(
+        cx.pageInclude
+          .withName('Template for new content')
+          .withEditable(true)
+          .withFile(require('./includes/page.html')),
+        cx.include
+          .withIdentifier('footer')
+          .withName('Footer')
+          .withEditable(true)
+          .withFile(require('./includes/footer.twig')),
+        cx.include
+          .withIdentifier('header')
+          .withName('Header')
+          .withEditable(true)
+          .withFile(require('./includes/header.twig')),
+        cx.include
+          .withIdentifier('navigation')
+          .withName('Navigation')
+          .withEditable(false)
+          .withFile(require('./includes/navigation.hbs'))))
+  // ...
+````
+
+## Translations
+
+If you want to translate certain aspects of your design, you must specify some NLS objects. See the following 
+example for details:
+
+````javascript
+const {cx, Locale} = require('@bsi-cx/design-build');
+
+module.exports = [
+  cx.nls
+    .withIdentifier('action')
+    .withTranslations(
+      cx.translation
+        .withLocale(Locale.WILDCARD)
+        .withTranslation('Action'),
+      cx.translation
+        .withLocale(Locale.DE)
+        .withTranslation('Aktion')),
+  cx.nls
+    .withIdentifier('banner')
+    .withTranslations(
+      cx.translation
+        .withLocale(Locale.WILDCARD)
+        .withTranslation('Please support our friends!'),
+      cx.translation
+        .withLocale(Locale.DE)
+        .withTranslation('Bitte unterstütze unsere Freunde!'))
+];
+````
+
+There is also a `cx.h` shortcut available for faster and simpler NLS object creation:
+
+````javascript
+const {cx, Locale} = require('@bsi-cx/design-build');
+
+module.exports = [
+  cx.h.nls(
+    'action',
+    cx.h.t('action'),
+    cx.h.t('de', 'Aktion'),
+    cx.h.t(Locale.DE_CH, 'Aktion')),
+  cx.h.nls(
+    'contact',
+    cx.h.t('contact'),
+    cx.h.t('de', 'Kontakt'),
+    cx.h.t(Locale.DE_CH, 'Kontakt'))
+];
+````
+
+It is recommended to outsource your NLS array to a separate Java Script file. However, you may find it too complicated
+to define your translations using Java Script. Sure you can also use JSON (or a CommonJS module, exporting an 
+equivalent object) for this:
+
+````json
+{
+  "action": {
+    "*": "Action",
+    "de": "Aktion"
+  }
+}
+````
+
+Once you have written your translation file, you must register it in your design builder object:
+
+````javascript
+const {cx, Locale} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  .withDefaultLocale(Locale.EN)
+  .withLocales(
+    Locale.EN,
+    Locale.DE,
+    Locale.DE_DE,
+    Locale.DE_CH)
+  // ...
+  .withNLS(...require('./nls')); // register Java Script NLS definitions (mind the spread operator ...)
+````
+
+If you defined your translations as JSON or plain Java Script object, you have to register them as _raw value_:
+
+````javascript
+const {cx, Locale} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  .withDefaultLocale(Locale.EN)
+  .withLocales(
+    Locale.EN,
+    Locale.DE,
+    Locale.DE_DE,
+    Locale.DE_CH)
+  // ...
+  .withRawNLS(require('./nls')); // register plain Java Script or JSON NLS definitions (no spread operator required)
 ````
 
 ## Using Raw Values
