@@ -110,7 +110,7 @@ module.exports = cx.contentElement
 
 Be aware, that the part definitions have to be in the same order they appear in the template markup. In large and
 complex elements, this can be very tricky. To solve this problem, you can give a unique identifier to each part. Set the
-identifier with the `withId` method and use the same identifier as value in the `data-bsi-element-part` attribute in
+identifier with the `withId(id)` method and use the same identifier as value in the `data-bsi-element-part` attribute in
 your template. **It's strongly recommended using a UUID as unique identifier.** You can always create new UUIDs
 using [duckduckgo.com](https://duckduckgo.com/?q=uuid) or any other UUID generator. Take a look at the following
 example:
@@ -221,5 +221,79 @@ module.exports = cx.design
   .withStyleConfigs(
     require('./styles/background-color'),
     require('./styles/text-color'))
+  // ...
+````
+
+## HTML Editor Configuration
+
+You can define a HTML editor configuration for the `formatted-text` content element part by using the
+`cx.htmlEditorConfig` factory:
+
+````javascript
+const {EnterMode, Feature, Format, FontSizeUnit, cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.htmlEditorConfig
+  .withIdentifier('extended')
+  .withFeatures(
+    Feature.BOLD,
+    Feature.ITALIC,
+    Feature.UNDERLINE,
+    Feature.STRIKE_THROUGH,
+    Feature.SUBSCRIPT,
+    Feature.SUPERSCRIPT,
+    Feature.FONT_SIZE,
+    Feature.LINE_HEIGHT,
+    Feature.TEXT_COLOR,
+    Feature.BACKGROUND_COLOR,
+    Feature.ALIGN_LEFT,
+    Feature.ALIGN_CENTER,
+    Feature.ALIGN_RIGHT,
+    Feature.ALIGN_JUSTIFY,
+    Feature.FORMAT_OL,
+    Feature.FORMAT_UL,
+    Feature.OUTDENT,
+    Feature.INDENT,
+    Feature.PARAGRAPH_FORMAT,
+    Feature.QUOTE,
+    Feature.SPECIAL_CHARACTERS,
+    Feature.EMOTICONS,
+    Feature.INSERT_LINK)
+  .withTextColors('#0082a1', '#bb9f84', '#fe9915', '#ffffff', '#666666')
+  .withBackgroundColors('#0082a1', '#bb9f84', '#fe9915', '#ffffff', '#666666')
+  .withFormats(Format.P, Format.H1, Format.H2, Format.H3, Format.H4, Format.H5, Format.H6, Format.PRE)
+  .withFontSizes(8, 9, 10, 11, 12, 14, 16, 18, 24, 30, 36, 48, 72)
+  .withFontSizeUnit(FontSizeUnit.PX)
+  .withFontSizeDefault(16)
+  .withLineHeights(1, 1.15, 1.5, 2)
+  .withEnterMode(EnterMode.P);
+````
+
+To apply the configuration to a `formatted-text` content element part, you can use the `withHtmlEditorConfig(config)`
+method on the desired content element part builder object:
+
+````javascript
+const {Icon} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  .withElementId('Text')
+  .withIcon(Icon.TEXT)
+  .withLabel('Text')
+  .withFile(require('./template.hbs.twig'))
+  .withParts(
+    cx.part.formattedText
+      .withLabel('Text')
+      .withHtmlEditorConfig(require('../../../html-editor-configs/extended')));
+````
+
+Be aware, that you also must register your HTML editor configuration in the design specification builder object:
+
+````javascript
+const {cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  // ...
+  .withHtmlEditorConfigs(
+    require('./html-editor-configs/full'),
+    require('./html-editor-configs/normal'))
   // ...
 ````
