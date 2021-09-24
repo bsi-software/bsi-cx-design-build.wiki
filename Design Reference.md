@@ -17,7 +17,7 @@ all properties.
 To create builder objects, you can use the `cx` factory object. Just require the `cx` constant and use the properties to
 create new builder instances of all types.
 
-## Design
+### Design
 
 The design object specifies the whole design: What content element groups and elements are available, what styles can be
 used, what editor configs are available, and many more. Take a look at the following example:
@@ -58,7 +58,7 @@ split your design specification into several files and stack them together using
 create a separate folder for each content element, containing the specification, the template, stylesheets and possible
 other element specific assets.
 
-## Content Element Group
+### Content Element Group
 
 Use the `cx` builder factory to create a new content element group builder objects:
 
@@ -71,7 +71,7 @@ module.exports = cx.contentElementGroup
     require('./content-elements/content/text'));
 ````
 
-## Content Element
+### Content Element
 
 Use the `cx` builder factory to create new content element builder objects:
 
@@ -90,7 +90,7 @@ module.exports = cx.contentElement
       .withLabel('Title'));
 ````
 
-## Content Element Part
+### Content Element Part
 
 You can also create content element part builder objects using the `cx.part` factory. Take a look at the following
 example:
@@ -170,7 +170,7 @@ The rendered template in the design ZIP would then look like this:
 </section>
 ````
 
-## Style Configuration
+### Style Configuration
 
 You can create style configuration builder objects using the `cx.style` factory. For the corresponding CSS class objects
 you can use the `cx.cssClass` factory:
@@ -230,7 +230,7 @@ module.exports = cx.contentElement
       .withLabel('Title'));
 ````
 
-## HTML Editor Configuration
+### HTML Editor Configuration
 
 You can define a HTML editor configuration for the `formatted-text` content element part by using the
 `cx.htmlEditorConfig` factory:
@@ -291,7 +291,7 @@ module.exports = cx.contentElement
       .withHtmlEditorConfig(require('../../../html-editor-configs/extended')));
 ````
 
-## Websites
+### Websites
 
 The following example illustrates how you can configure a website:
 
@@ -326,7 +326,7 @@ module.exports = cx.design
   // ...
 ````
 
-## Translations
+### Translations
 
 If you want to translate certain aspects of your design, you must specify some NLS objects. See the following 
 example for details:
@@ -420,7 +420,7 @@ module.exports = cx.design
   .withRawNLS(require('./nls')); // register plain Java Script or JSON NLS definitions (no spread operator required)
 ````
 
-## Using Raw Values
+### Using Raw Values
 
 Most of the `with...` methods also have a `withRaw...` pendant. Using the _raw_ method allows you to set a property
 without the use of any builder objects. This may can be useful if you want to use custom or bleeding edge features.
@@ -458,3 +458,5 @@ module.exports = cx.design
     require('./html-editor-configs/full'))
   // ...
 ````
+
+## Properties

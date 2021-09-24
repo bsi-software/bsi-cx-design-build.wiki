@@ -30,7 +30,8 @@
 
 # [[Design Reference]]
 
-[[Specification|Design Reference#specification]]<br/>
+## [[Specification|Design Reference#specification]]<br/>
+
 [[Design|Design Reference#design]]<br/>
 [[Content Element Group|Design Reference#content-element-group]]<br/>
 [[Content Element|Design Reference#content-element]]<br/>
