@@ -462,9 +462,9 @@ module.exports = cx.design
 ## Properties
 
 To parameterize your design build, it is possible to pass properties to your underlying design. The properties will be
-available inside your stylesheets (Less, Sass) and twig templates during the build process. The properties file itself
-is a simple CommonJS module, exporting a plain Java Script object with keys and values. Of course, the values can also
-be nested objects.
+available inside your stylesheets (Less, Sass) and Twig templates during the build process. The properties file itself
+is a simple CommonJS module, exporting a plain Java Script object with keys and values. The values can also be nested
+objects.
 
 ````javascript
 const {css} = require('@bsi-cx/design-build');
@@ -478,7 +478,151 @@ module.exports = {
     background: css.url(__dirname, 'content-elements', 'content', 'title', 'placeholder.png'),
     foreground: css.dataUri(__dirname, 'content-elements', 'content', 'title', 'placeholder.png'),
     flag: true,
-    margin: '10px'
+    margin: css.number('10px')
   }
 };
 ````
+
+**Since Webpack does not interpret the properties file it's not possible to import assets with require.** You have to 
+use the `css` helper functions to do so. Besides, using the helper functions has other advantages:
+
+* You can describe what kind of property this is (color, url, numeric value with dimension).
+* Because the helper functions return an object you can access the stored value in different formats.
+* You can use Less and Sass functions to modify color and numeric values.
+
+To access the properties within your templates you need to use the `properties` object:
+
+````twig
+<div style="background-image: {{ properties.styles.background }}"></div>
+````
+
+Within your stylesheets, you need to use the `bsiProperty` accessor function:
+
+````scss
+$flag: bsiProperty('styles.flag');
+
+@if $flag {
+  .element.content-text {
+    color: #ff00ff;
+    content: bsiProperty('styles.secondaryColor');
+    background: bsiProperty('styles.background');
+    margin: bsiProperty('styles.margin');
+  }
+}
+````
+
+````less
+@margin: bsiProperty('styles.margin');
+
+.element.content-title {
+  > h2 {
+    background-color: bsiProperty('styles.secondaryColor')
+  }
+
+  background: bsiProperty('styles.background') repeat-x;
+  margin: @margin;
+}
+````
+
+It is considered good practice to store the accessed property's value in a variable instead of inlining the 
+`bsiProperty` function call.
+
+### Colors
+
+To define a property as a color value, use `css.color` helper:
+
+````javascript
+const {css} = require('@bsi-cx/design-build');
+
+module.exports = {
+  primaryColor: css.color('#ff00ff'), // standard hex encoding
+  secondaryColor: css.color('#abc'), // shorthand hex encoding
+  tertiaryColor: css.color('#ff00ffaa'), // hex encoding with additonal alpha channel
+  backgroundColor: css.color('rgb(255,128,0)'), // RGB encoding
+  backgroundColor: css.color('rgba(255,128,0,0.5)') // RGB with alpha channel encoding
+};
+````
+
+Once you have defined the color in one of the acceptable forms above, you can use it in your templates:
+
+````twig
+<div style="color: {{ properties.primaryColor }}; background-color: {{ properties.secondaryColor.rgba }};"></div>
+````
+
+Since `primaryColor` is a color object, you can access its attributes:
+
+* `.rgba` gives you the specified color in the `rgba(red,green,blue,alpha)` format.
+* `.hex` gives you the specified color in the `#rrggbb` or `#rrggbbaa` format.
+
+If you don't access an attribute, you will get the color in the hex format.
+
+Within your stylesheets, you can use color properties in the following way:
+
+````scss
+$color: bsiProperty('primaryColor');
+$backgroundColor: bsiProperty('secondaryColor');
+
+h1 {
+  color: darken($color, 10%);
+}
+
+.header {
+  background-color: $backgroundColor;
+}
+````
+
+### URLs
+
+To define a property as a URL, use the `css.url` or `css.dataUri` helpers:
+
+````javascript
+const {css} = require('@bsi-cx/design-build');
+
+module.exports = {
+  background: css.url(__dirname, 'content-elements', 'content', 'title', 'placeholder.png'),
+  foreground: css.dataUri(__dirname, 'content-elements', 'content', 'title', 'placeholder.png'),
+};
+````
+
+Once you have defined the URL in one of the acceptable forms above, you can use it in your templates:
+
+````twig
+<div style="background-image: {{ properties.background.externalRefCss }}"></div>
+<div style="background-image: {{ properties.foreground }}"></div>
+````
+
+Since `background` and `foreground` are objects, you can directly access their attributes:
+
+* `.externalRef` gives you the path to the resource, e.g. `../assets/placeholder-04f7dbccedf0c8a7dd7d.png`
+* `.inlineRef` gives you a data URI of the resource.
+* `.inlineRefCss` gives you the CSS `url()` representation with a data URI.
+* `.externalRefCss` gives you the CSS `url()` representation with a path to the resource.
+* `.css` gives you the CSS `url()` representation. If you used `css.dataUri()` to construct the object, you will receive a data URI.
+
+If you don't access an attribute, you will receive the value of `.css`.
+
+Within your stylesheets, you can use URL properties in the following way:
+
+````scss
+$background: bsiProperty('background');
+
+.background {
+  background-image: $background;
+}
+````
+
+### Numeric Values
+
+To define a property as a numeric value with a unit, use the `css.number` helper:
+
+````javascript
+const {css} = require('@bsi-cx/design-build');
+
+module.exports = {
+  margin: css.number('10px'),
+  padding: css.number('1rem'),
+  width: css.number('80%')
+};
+````
+
+All standard CSS units are allowed. The use in templates and stylesheets is straightforward and similar to the other properties.

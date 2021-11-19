@@ -39,7 +39,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Websites|Design Reference#websites]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Translations|Design Reference#translations]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Using Raw Values|Design Reference#using-raw-values]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Using Raw Values|Design Reference#using-raw-values]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Properties|Design Reference#properties]]
 
 # [[Troubleshooting]]
 
