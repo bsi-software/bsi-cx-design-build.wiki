@@ -170,6 +170,34 @@ The rendered template in the design ZIP would then look like this:
 </section>
 ````
 
+### Dropzones
+
+Dropzones can be specified on design level and on content element level. Dropzones inside includes will be specified on 
+design level. To define a dropzone inside your template, it's sufficient to place a `data-bsi-dropzone` attribute 
+containing a UUID:
+
+````twig
+<div data-bsi-dropzone="93a899b6-4435-4399-b352-61e347f79038">
+  {% include '../../title/h1/template.twig' %}
+</div>
+````
+
+Regardless the level this dropzone is placed, you can always use the `.withDropzones(...dropzones)` method on the
+current builder object:
+
+````javascript
+.withDropzones(
+  cx.dropzone
+    .withDropzone('93a899b6-4435-4399-b352-61e347f79038')
+    .withMaxAllowedElements(1) // this is optional
+    .withCopyAllowed(false) // this is optional
+    .withAllowedElements(
+      require('./content-elements/title/h1'),
+      require('./content-elements/content/text')))
+````
+
+The `data-bsi-dropzone-*` attributes will be placed and filled automatically during the build.
+
 ### Style Configuration
 
 You can create style configuration builder objects using the `cx.style` factory. For the corresponding CSS class objects

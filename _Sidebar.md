@@ -35,12 +35,13 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Content Element Group|Design Reference#content-element-group]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Content Element|Design Reference#content-element]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Content Element Part|Design Reference#content-element-part]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Dropzones|Design Reference#dropzones]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Style Configuration|Design Reference#style-configuration]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Websites|Design Reference#websites]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Translations|Design Reference#translations]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Using Raw Values|Design Reference#using-raw-values]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Properties|Design Reference#properties]]
+[[Properties|Design Reference#properties]]
 
 # [[Troubleshooting]]
 
