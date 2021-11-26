@@ -755,3 +755,20 @@ Without any limitation, the function will output the whole internal buffer (abou
 ````html
 <p>Vivamus dapibus lobortis risus, nec fringilla lectus consectetur at.</p>
 ````
+
+### Twig and Handlebars
+
+If you have to use Handlebars inside your Twig templates, keep the following things in mind:
+
+* Use `.hbs.twig` as file extension. This will trigger the build to produce a `.hbs` file.
+* Wrap your Handlebars code with `{% verbatim %}` and `{% endverbatim %}`.
+
+See the following example for details:
+
+````twig
+<div data-bsi-element="content-text" class="element content-text">
+  <p data-bsi-element-part="plain-text">
+    {% verbatim %}{{bsi.nls 'text_'}}{% endverbatim %}
+  </p>
+</div>
+````

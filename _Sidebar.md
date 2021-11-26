@@ -49,7 +49,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Include Assets|Design Reference#include-assets]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Sample Text Provider|Design Reference#sample-text-provider]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Sample Text Provider|Design Reference#sample-text-provider]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Twig and Handlebars|Design Reference#twig-and-handlebars]]
 
 # [[Troubleshooting]]
 
