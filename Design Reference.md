@@ -663,7 +663,7 @@ Coding Twig is simple and straightforward. This chapter gives you a quick overvi
 
 ### Include Assets
 
-To include an asset in your template, you can use the `bsi_cx_asset` function:
+To include an asset in your template, you can use the `bsi_cx_asset(file, ?inline)` function:
 
 ````twig
 <figure data-bsi-element="32f88ae6-f475-4fe5-90c0-b48f7355bd8d">
@@ -684,14 +684,14 @@ The function returns a string, which will be a URL or a data URI (if inline is s
 ### Include Stylesheets
 
 The build uses the [mini-css-extract-plugin](https://github.com/webpack-contrib/mini-css-extract-plugin) to extract all produced CSS to a single file.
-You should include this CSS file in the root template of your design. To do so, you can use the `bsi_cx_css_href` or `bsi_cx_css_inline` function.
-Use `bsi_cx_css_href` to place a URL to the CSS file:
+You should include this CSS file in the root template of your design. To do so, you can use the `bsi_cx_css_href()` or `bsi_cx_css_inline()` function.
+Use `bsi_cx_css_href()` to place a URL to the CSS file:
 
 ````twig
 <link rel="stylesheet" href="{{ bsi_cx_css_href() }}"/>
 ````
 
-Use `bsi_cx_css_inline` to directly include the content of the CSS file inside your template:
+Use `bsi_cx_css_inline()` to directly include the content of the CSS file inside your template:
 
 ````twig
 <style>
@@ -699,18 +699,18 @@ Use `bsi_cx_css_inline` to directly include the content of the CSS file inside y
 </style>
 ````
 
-The `bsi_cx_css_inline` function might be especially useful for email templates.
+The `bsi_cx_css_inline()` function might be especially useful for email templates.
 
 ### Include JavaScript
 
 Ordinary JavaScript files can be included like [[normal assets|Design Reference#include-assets]] by using the `bsi_cx_asset` function.
 In case of [[JavaScript modules|Configuration#bundle-javascript-modules]], you need to use the following functions:
 
-* Use `bsi_cx_js_module_href` or `bsi_cx_js_module_inline` to include a single module.
-* Use `bsi_cx_js_module_missing_chunks_import` or `bsi_cx_js_module_missing_chunks_inline` to include the related chunks.
-* Use `bsi_cx_js_module_runtime_href` or `bsi_cx_js_module_runtime_inline` to include the related runtime chunk.
+* Use `bsi_cx_js_module_href()` or `bsi_cx_js_module_inline()` to include a single module.
+* Use `bsi_cx_js_module_missing_chunks_import()` or `bsi_cx_js_module_missing_chunks_inline()` to include the related chunks.
+* Use `bsi_cx_js_module_runtime_href()` or `bsi_cx_js_module_runtime_inline()` to include the related runtime chunk.
 
-The `*_href` functions will return a URL, while the `*_inline` functions return the file's content. The following example 
+The `*_href()` functions will return a URL, while the `*_inline()` functions return the file's content. The following example 
 should illustrate the usage:
 
 ````twig
@@ -737,12 +737,12 @@ This will result in the following HTML:
 <script src="./shared/59b150d5ab88386f4d73.js" defer="defer" data-bsi-remove-if="draft"></script>
 ````
 
-As you can see, `bsi_cx_js_module_missing_chunks_import` directly creates the required script tags.
+As you can see, `bsi_cx_js_module_missing_chunks_import()` directly creates the required script tags.
 **When using JavaScript modules, you should always include the runtime and missing chunks with the corresponding functions.**
 
 ### Sample Text Provider
 
-The BSI CX build has a builtin _Lorem Ipsum_ sample text generator. Just use the `bsi_cx_lorem` Twig function. 
+The BSI CX build has a builtin _Lorem Ipsum_ sample text generator. Just use the `bsi_cx_lorem(?words)` Twig function. 
 The function accepts one optional parameter, which defines the amount of words the output should contain.
 Without any limitation, the function will output the whole internal buffer (about 750 characters).
 
