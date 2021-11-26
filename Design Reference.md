@@ -149,7 +149,7 @@ The corresponding template to the code snippet above would look like this:
     Vestibulum pulvinar ex eget magna porttitor
   </h2>
   <div data-bsi-element-part="22235837-cf9e-49e9-8918-294b22e2854d">
-    Pellentesque iaculis ornare rhoncus. Proin id iaculis odio, id euismod elit. Morbi eu urna vel nibh efficitur dictum.
+    Pellentesque iaculis ornare rhoncus. Proin id iaculis odio, id euismod elit.
   </div>
 </section>
 ````
@@ -165,7 +165,7 @@ The rendered template in the design ZIP would then look like this:
     Vestibulum pulvinar ex eget magna porttitor
   </h2>
   <div data-bsi-element-part="formatted-text">
-    Pellentesque iaculis ornare rhoncus. Proin id iaculis odio, id euismod elit. Morbi eu urna vel nibh efficitur dictum.
+    Pellentesque iaculis ornare rhoncus. Proin id iaculis odio, id euismod elit.
   </div>
 </section>
 ````
@@ -445,7 +445,7 @@ module.exports = cx.design
     Locale.DE_DE,
     Locale.DE_CH)
   // ...
-  .withRawNLS(require('./nls')); // register plain Java Script or JSON NLS definitions (no spread operator required)
+  .withRawNLS(require('./nls')); // register plain NLS definitions (no spread operator required)
 ````
 
 ### Using Raw Values
@@ -571,10 +571,12 @@ module.exports = {
 };
 ````
 
-Once you have defined the color in one of the acceptable forms above, you can use it in your templates:
+Once you have defined the color in one of the acceptable forms above, you can use it in your Twig templates:
 
 ````twig
-<div style="color: {{ properties.primaryColor }}; background-color: {{ properties.secondaryColor.rgba }};"></div>
+<div style="color: {{ properties.primaryColor }}; background: {{ properties.secondaryColor.rgba }};">
+  <!-- ... -->
+</div>
 ````
 
 Since `primaryColor` is a color object, you can access its attributes:
