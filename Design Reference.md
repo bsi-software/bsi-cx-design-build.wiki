@@ -700,3 +700,56 @@ Use `bsi_cx_css_inline` to directly include the content of the CSS file inside y
 ````
 
 The `bsi_cx_css_inline` function might be especially useful for email templates.
+
+### Include JavaScript
+
+Ordinary JavaScript files can be included like [[normal assets|Design Reference#include-assets]] by using the `bsi_cx_asset` function.
+In case of [[JavaScript modules|Configuration#bundle-javascript-modules]], you need to use the following functions:
+
+* Use `bsi_cx_js_module_href` or `bsi_cx_js_module_inline` to include a single module.
+* Use `bsi_cx_js_module_missing_chunks_import` or `bsi_cx_js_module_missing_chunks_inline` to include the related chunks.
+* Use `bsi_cx_js_module_runtime_href` or `bsi_cx_js_module_runtime_inline` to include the related runtime chunk.
+
+The `*_href` functions will return a URL, while the `*_inline` functions return the file's content. The following example 
+should illustrate the usage:
+
+````twig
+<!-- runtime -->
+<script src="{{ bsi_cx_js_module_runtime_href() }}" defer="defer" data-bsi-remove-if="draft"></script>
+<!-- modules -->
+<script src="{{ bsi_cx_js_module_href('foo') }}" defer="defer" data-bsi-remove-if="draft"></script>
+<script src="{{ bsi_cx_js_module_href('bar') }}" defer="defer" data-bsi-remove-if="draft"></script>
+<!-- chunks -->
+{{ bsi_cx_js_module_missing_chunks_import() }}
+````
+
+This will result in the following HTML:
+
+````html
+<!-- runtime -->
+<script src="./shared/runtime.js" defer="defer" data-bsi-remove-if="draft"></script>
+<!-- modules -->
+<script src="./modules/foo-e3b14801095c68975223.js" defer="defer" data-bsi-remove-if="draft"></script>
+<script src="./modules/bar-0d874ea6e842d60b50c5.js" defer="defer" data-bsi-remove-if="draft"></script>
+<!-- chunks -->
+<script src="./vendors/85a0aa6070182a717e14.js" defer="defer" data-bsi-remove-if="draft"></script>
+<script src="./vendors/76f6031a12ddc80a264b.js" defer="defer" data-bsi-remove-if="draft"></script>
+<script src="./shared/59b150d5ab88386f4d73.js" defer="defer" data-bsi-remove-if="draft"></script>
+````
+
+As you can see, `bsi_cx_js_module_missing_chunks_import` directly creates the required script tags.
+**When using JavaScript modules, you should always include the runtime and missing chunks with the corresponding functions.**
+
+### Sample Text Provider
+
+The BSI CX build has a builtin _Lorem Ipsum_ sample text generator. Just use the `bsi_cx_lorem` Twig function. 
+The function accepts one optional parameter, which defines the amount of words the output should contain.
+Without any limitation, the function will output the whole internal buffer (about 750 characters).
+
+````twig
+<p>{{ bsi_cx_lorem(9) }}</p>
+````
+
+````html
+<p>Vivamus dapibus lobortis risus, nec fringilla lectus consectetur at.</p>
+````

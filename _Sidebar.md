@@ -47,7 +47,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Numeric Values|Design Reference#numeric-values]]<br/>
 [[Templates|Design Reference#templates]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Include Assets|Design Reference#include-assets]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Sample Text Provider|Design Reference#sample-text-provider]]
 
 # [[Troubleshooting]]
 
