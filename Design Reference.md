@@ -654,3 +654,49 @@ module.exports = {
 ````
 
 All standard CSS units are allowed. The use in templates and stylesheets is straightforward and similar to the other properties.
+
+## Templates
+
+The HTML and Handlebars Templates this build produces, can be written in plain HTML or [Twig](https://twig.symfony.com/doc/2.x/).
+Using Twig has many advantages when it comes to code reuse and parameterizing your design.
+Coding Twig is simple and straightforward. This chapter gives you a quick overview on this package's custom Twig functions and how to use them.
+
+### Include Assets
+
+To include an asset in your template, you can use the `bsi_cx_asset` function:
+
+````twig
+<figure data-bsi-element="32f88ae6-f475-4fe5-90c0-b48f7355bd8d">
+  <img src="{{ bsi_cx_asset('./placeholder.png') }}" alt="Vestibulum pulvinar ex eget magna porttitor."/>
+  <figcaption data-bsi-element-part="3065924d-3847-43e4-9527-5c8f3485a60c">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  </figcaption>
+</div>
+````
+
+The function accepts two parameters:
+
+* `path` is mandatory and specifies the path to the asset to include, relative to the current template.
+* `inline` is optional and can be set to `true` to inline the specified asset as data URI. The default is `false`.
+
+The function returns a string, which will be a URL or a data URI (if inline is set to `true`) of the specified asset.
+
+### Include Stylesheets
+
+The build uses the [mini-css-extract-plugin](https://github.com/webpack-contrib/mini-css-extract-plugin) to extract all produced CSS to a single file.
+You should include this CSS file in the root template of your design. To do so, you can use the `bsi_cx_css_href` or `bsi_cx_css_inline` function.
+Use `bsi_cx_css_href` to place a URL to the CSS file:
+
+````twig
+<link rel="stylesheet" href="{{ bsi_cx_css_href() }}"/>
+````
+
+Use `bsi_cx_css_inline` to directly include the content of the CSS file inside your template:
+
+````twig
+<style>
+  {{ bsi_cx_css_inline() }}
+</style>
+````
+
+The `bsi_cx_css_inline` function might be especially useful for email templates.

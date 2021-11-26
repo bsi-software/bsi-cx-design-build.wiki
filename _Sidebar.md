@@ -45,6 +45,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Colors|Design Reference#colors]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[URLs|Design Reference#urls]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Numeric Values|Design Reference#numeric-values]]<br/>
+[[Templates|Design Reference#templates]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Include Assets|Design Reference#include-assets]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]
 
 # [[Troubleshooting]]
 
