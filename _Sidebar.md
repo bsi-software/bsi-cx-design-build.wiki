@@ -41,7 +41,10 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Websites|Design Reference#websites]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Translations|Design Reference#translations]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Using Raw Values|Design Reference#using-raw-values]]<br/>
-[[Properties|Design Reference#properties]]
+[[Properties|Design Reference#properties]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Colors|Design Reference#colors]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[URLs|Design Reference#urls]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Numeric Values|Design Reference#numeric-values]]<br/>
 
 # [[Troubleshooting]]
 

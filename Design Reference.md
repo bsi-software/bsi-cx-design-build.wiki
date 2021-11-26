@@ -143,13 +143,13 @@ The corresponding template to the code snippet above would look like this:
 ````twig
 <section data-bsi-element="content-teaser" class="element content-teaser">
   <h1 data-bsi-element-part="cc246a71-e563-412b-9a7e-9c3fc0475f2e">
-    {% verbatim %}{{bsi.nls 'title_'}}{% endverbatim %}
+    Lorem ipsum dolor sit amet
   </h1>
   <h2 data-bsi-element-part="6849e817-c96d-42aa-a0a8-0d2f2410197e">
-    {% verbatim %}{{bsi.nls 'subtitle_'}}{% endverbatim %}
+    Vestibulum pulvinar ex eget magna porttitor
   </h2>
   <div data-bsi-element-part="22235837-cf9e-49e9-8918-294b22e2854d">
-    {% verbatim %}{{bsi.nls 'text_'}}{% endverbatim %}
+    Pellentesque iaculis ornare rhoncus. Proin id iaculis odio, id euismod elit. Morbi eu urna vel nibh efficitur dictum.
   </div>
 </section>
 ````
@@ -159,13 +159,13 @@ The rendered template in the design ZIP would then look like this:
 ````handlebars
 <section data-bsi-element="content-teaser" class="element content-teaser">
   <h1 data-bsi-element-part="plain-text">
-    {{bsi.nls 'title_'}}
+    Lorem ipsum dolor sit amet
   </h1>
   <h2 data-bsi-element-part="plain-text">
-    {{bsi.nls 'subtitle_'}}
+    Vestibulum pulvinar ex eget magna porttitor
   </h2>
   <div data-bsi-element-part="formatted-text">
-    {{bsi.nls 'text_'}}
+    Pellentesque iaculis ornare rhoncus. Proin id iaculis odio, id euismod elit. Morbi eu urna vel nibh efficitur dictum.
   </div>
 </section>
 ````
