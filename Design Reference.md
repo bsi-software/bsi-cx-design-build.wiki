@@ -555,6 +555,23 @@ $flag: bsiProperty('styles.flag');
 It is considered good practice to store the accessed property's value in a variable instead of inlining the 
 `bsiProperty` function call.
 
+The `bsiProperty` function also accepts a fallback value as a second parameter.
+If you don't provide a fallback value and the property does not exist in the properties model, an error will occur during the design build.
+
+````scss
+$color: bsiProperty('unknown', #f0f);
+````
+
+````less
+@color: bsiProperty('unknown', #f0f);
+````
+
+Since there is no `bsiProperty` accessor function for Twig templates, you simply use the ternary operator:
+
+````twig
+{% set color = properties.unknown ?: '#ff00ff' %}
+````
+
 ### Colors
 
 To define a property as a color value, use `css.color` helper:
