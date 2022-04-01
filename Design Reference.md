@@ -572,6 +572,29 @@ Since there is no `bsiProperty` accessor function for Twig templates, you simply
 {% set color = properties.unknown ?: '#ff00ff' %}
 ````
 
+It is also possible to use the `bsiProperty` function inside your template definition JavaScript files:
+
+````javascript
+const {cx, Locale, SchemaVersion, bsiProperty} = require('@bsi-cx/design-build');
+
+const author = bsiProperty('author');
+const date = bsiProperty('date');
+
+module.exports = cx.design
+  .withSchemaVersion(SchemaVersion.V_22_0)
+  .withTitle('BSI Landingpage')
+  .withAuthor(author)
+  .withDate(date)
+  .withPreviewImage(require('./preview.png'))
+  .withDefaultLocale(Locale.EN)
+  .withLocales(Locale.EN)
+  .withContentElementGroups(
+    cx.contentElementGroup
+      .withGroupId('content')
+      .withLabel('Content')
+      .withContentElements(...require('./content-elements/content')));
+````
+
 ### Colors
 
 To define a property as a color value, use `css.color` helper:
