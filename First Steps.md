@@ -185,10 +185,9 @@ Here is one possible example for the content of a `design.js` file:
 ````javascript
 require('./styles.less');
 
-const {cx, Locale, SchemaVersion} = require('@bsi-cx/design-build');
+const {cx, Locale} = require('@bsi-cx/design-build');
 
 module.exports = cx.design
-  .withSchemaVersion(SchemaVersion.V_22_0)
   .withTitle('Landingpage')
   .withAuthor('John Doe')
   .withDate('18.08.2021')

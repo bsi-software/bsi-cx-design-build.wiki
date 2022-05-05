@@ -23,10 +23,9 @@ The design object specifies the whole design: What content element groups and el
 used, what editor configs are available, and many more. Take a look at the following example:
 
 ````javascript
-const {cx, Locale, SchemaVersion} = require('@bsi-cx/design-build');
+const {cx, Locale} = require('@bsi-cx/design-build');
 
 module.exports = cx.design
-  .withSchemaVersion(SchemaVersion.V_22_0)
   .withTitle('BSI Landingpage')
   .withAuthor('John Doe')
   .withDate('18.08.2021')
@@ -324,7 +323,7 @@ module.exports = cx.contentElement
 The following example illustrates how you can configure a website:
 
 ````javascript
-const {cx, Locale, SchemaVersion} = require('@bsi-cx/design-build');
+const {cx} = require('@bsi-cx/design-build');
 
 module.exports = cx.design
   // ...
@@ -575,13 +574,12 @@ Since there is no `bsiProperty` accessor function for Twig templates, you simply
 It is also possible to use the `bsiProperty` function inside your template definition JavaScript files:
 
 ````javascript
-const {cx, Locale, SchemaVersion, bsiProperty} = require('@bsi-cx/design-build');
+const {cx, Locale, bsiProperty} = require('@bsi-cx/design-build');
 
 const author = bsiProperty('author');
 const date = bsiProperty('date');
 
 module.exports = cx.design
-  .withSchemaVersion(SchemaVersion.V_22_0)
   .withTitle('BSI Landingpage')
   .withAuthor(author)
   .withDate(date)

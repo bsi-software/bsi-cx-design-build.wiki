@@ -8,6 +8,10 @@
 [[Requirements|Installation#requirements]]<br/>
 [[Installation|Installation#installation]]
 
+# [[Concept]]
+
+[[Limitations|Concept#limitations]]
+
 # [[First Steps]]
 
 [[Folder Structure|First Steps#folder-structure]]<br/>
@@ -48,7 +52,7 @@
 [[Templates|Design Reference#templates]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Include Assets|Design Reference#include-assets]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Include Stylesheets|Design Reference#include-stylesheets]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Include JavaScript|Design Reference#include-javascript]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Sample Text Provider|Design Reference#sample-text-provider]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Twig and Handlebars|Design Reference#twig-and-handlebars]]
 
