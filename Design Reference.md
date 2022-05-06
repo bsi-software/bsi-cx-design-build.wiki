@@ -486,6 +486,56 @@ module.exports = cx.design
   // ...
 ````
 
+### Compatible Versions and Designs
+
+Some features of CX are introduced in later versions and not all features are available in all design types.
+The design build can exclude incompatible features automatically, but you can also specify compatible versions and
+design types for your template manually. To do so, use the `withMinVersion(version)`, `withMaxVersion(version)` and 
+`withAllowedTypes(...types)` builder methods:
+
+````javascript
+const {cx, Version, DesignType} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  // ...
+  .withMinVersion(Version.CX_1_3)
+  .withMaxVersion(Version.CX_22_0) // max version is not mandatory
+  .withAllowedTypes(DesignType.WEBSITE)
+  // ...
+````
+
+If you have to implement more complex logic regarding the current target version or design type,
+you can use the `Version.TARGET` and `DesignType.TARGET` constants:
+
+````javascript
+const {Version, DesignType} = require('@bsi-cx/design-build');
+
+if(Version.TARGET >= Version.CX_1_3 && DesignType.TARGET === DesignType.WEBSITE) {
+  // do something when target version is >= CX 1.3 and design type is website
+} else {
+  // do something else
+}
+````
+
+You can also check for the target version and design type inside your Twig templates:
+
+````twig
+{% if cx.version.TARGET >= cx.version.CX_1_3 and cx.design.TARGET == cx.design.WEBSITE %}
+  {# ... #}
+{% endif %}
+````
+
+The current target version is available as `cx.version.TARGET`.
+To compare the version, use the constants from `cx.version`: `STUDIO_1_0`, `STUDIO_1_1`, `STUDIO_1_2`, `CX_1_3` and `CX_22_0`.
+Besides, the versions are also printable:
+
+````twig
+<p>Built for BSI CX {{ cx.version.TARGET.toString() }}</p>
+````
+
+The current target design type is available as `cx.design.TARGET`.
+To compare the design type, use the constants from `cx.design`: `WEBSITE`, `LANDINGPAGE` and `EMAIL`.
+
 ## Properties
 
 To parameterize your design build, it is possible to pass properties to your underlying design. The properties will be
