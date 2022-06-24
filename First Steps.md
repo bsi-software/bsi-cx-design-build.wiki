@@ -1,5 +1,8 @@
 This section describes the first steps to create a design for BSI CX from scratch using this package. If you don't want
-to start from scratch we recommend the [scaffold design](https://github.com/bsi-software/bsi-cx-scaffold-design).
+to start from scratch we recommend
+the [master template web](https://github.com/bsi-software/bsi-cx-design-master-template-web) or
+the [master template email](https://github.com/bsi-software/bsi-cx-design-master-template-email). If you like so start
+from scratch instead, checkout our [scaffold design](https://github.com/bsi-software/bsi-cx-scaffold-design).
 
 ## Folder Structure
 
