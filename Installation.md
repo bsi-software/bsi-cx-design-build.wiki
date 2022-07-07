@@ -25,12 +25,12 @@ the package navigate to your project's root folder (where your `package.json` is
 command:
 
 ````shell script
-npm install --save-dev github:bsi-software/bsi-cx-design-build#semver:^1.0.0
+npm install --save-dev @bsi-cx/design-build
 ````
 
 This will install the package and all its required dependencies. Your `package.json` should contain the
 following `devDependencies` afterwards:
 
 ````json
-"@bsi-cx/design-build": "github:bsi-software/bsi-cx-design-build#semver:^1.0.0"
+"@bsi-cx/design-build": "^1.0.0"
 ````
