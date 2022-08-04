@@ -197,6 +197,19 @@ current builder object:
 
 The `data-bsi-dropzone-*` attributes will be placed and filled automatically during the build.
 
+### Extending Dropzones
+
+When you are using one of our web or email starter templates, you might want to add further elements to an existing
+dropzone. This can be done by using the `withExtendedDropzone(id, ...elements)` method on the design, content element 
+and include builder objects:
+
+````javascript
+.withExtendedDropzone(
+  '93a899b6-4435-4399-b352-61e347f79038', // this is the ID of the dropzone you like to extend
+  require('./content-elements/title/h1'), // these elements will be appended to the list of allowed elements
+  require('./content-elements/content/text'))
+````
+
 ### Style Configuration
 
 You can create style configuration builder objects using the `cx.style` factory. For the corresponding CSS class objects

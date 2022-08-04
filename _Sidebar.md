@@ -40,6 +40,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Content Element|Design Reference#content-element]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Content Element Part|Design Reference#content-element-part]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Dropzones|Design Reference#dropzones]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Extending Dropzones|Design Reference#extending-dropzones]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Style Configuration|Design Reference#style-configuration]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[HTML Editor Configuration|Design Reference#html-editor-configuration]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Websites|Design Reference#websites]]<br/>
