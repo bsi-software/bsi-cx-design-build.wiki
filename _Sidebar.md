@@ -30,7 +30,9 @@
 [[Change the Development Server Port|Configuration#change-the-development-server-port]]<br/>
 [[Add Webpack Rules and Plugins|Configuration#add-webpack-rules-and-plugins]]<br/>
 [[Copy Additional Files|Configuration#copy-additional-files]]<br/>
-[[Copy a Configuration|Configuration#copy-a-configuration]]
+[[Copy a Configuration|Configuration#copy-a-configuration]]<br/>
+[[Customize the Assets Filename|Configuration#customize-the-assets-filename]]<br/>
+[[Add File Extensions for Static Assets|Configuration#add-file-extensions-for-static-assets]]
 
 # [[Design Reference]]
 

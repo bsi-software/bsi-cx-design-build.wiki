@@ -185,3 +185,47 @@ module.exports = WebpackConfigBuilder.fromConfigs(cxBuildConfig, legacyBuildConf
 ````
 
 The example above will produce two designs: One for BSI CX 22.0 and one for BSI Studio 1.1.
+
+## Customize the Assets Filename
+
+By default, static assets are written to the `static` folder and contain the `contenthash` in the filename. You can
+customize this behaviour using the `withAssetResourceRuleFilename(assetResourceRuleFilename)` method on a `BuildConfig`
+object. The method accepts a `string` or a `function` (which must return a string). Checkout
+the [Webpack docs](https://webpack.js.org/configuration/output/#outputassetmodulefilename) for details. The internal
+default value equals to `static/[name]-[contenthash][ext]`.
+
+````javascript
+const path = require('path')
+
+const {BuildConfig, WebpackConfigBuilder} = require('@bsi-cx/design-build');
+
+module.exports = WebpackConfigBuilder.fromConfigs(
+  new BuildConfig()
+    .withName('landingpage')
+    .withVersion('1.0.0')
+    .withRootPath(path.resolve(__dirname, 'templates', 'landingpage'))
+    .withAssetResourceRuleFilename('static/[name]-[contenthash][ext]')
+);
+````
+
+## Add File Extensions for Static Assets
+
+Static assets are matched by the file's extension. The following extensions are supported by default: `avif`, `png`
+, `apng`, `jpg`, `jpeg`, `jfif`, `pjpeg`, `pjp`, `webp`, `gif`, `bmp`, `tiff`, `tif`, `raw`, `svg`, `eot`, `ttf`, `woff`
+, `woff2`, `pdf`, `ico`, `cur`, `mkv`, `3gp`, `mp3`, `mp4`, `m4v`, `m4p`, `ogv`, `webm`, `aac`, `flac`, `mpg`, `mpeg`
+, `oga`, `ogg`, `wav`, `json5`. You can extend the list by using
+the `withAdditionalStaticAssetFileExtensions(...extensions)` method on the `BuildConfig` object:
+
+````javascript
+const path = require('path')
+
+const {BuildConfig, WebpackConfigBuilder} = require('@bsi-cx/design-build');
+
+module.exports = WebpackConfigBuilder.fromConfigs(
+  new BuildConfig()
+    .withName('landingpage')
+    .withVersion('1.0.0')
+    .withRootPath(path.resolve(__dirname, 'templates', 'landingpage'))
+    .withAdditionalStaticAssetFileExtensions('md', 'docx')
+);
+````

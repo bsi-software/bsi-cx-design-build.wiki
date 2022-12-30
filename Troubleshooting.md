@@ -1,5 +1,5 @@
 This chapter should help you to identify and solve common problems with the design build. Make sure you consulted
-this guide first, befor you try find help elsewhere.
+this guide first, before you try to find help elsewhere.
 
 ## Feature Matrix
 
