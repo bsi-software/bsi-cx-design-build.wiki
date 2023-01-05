@@ -109,6 +109,8 @@ module.exports = cx.contentElement
       .withLabel('Text'));
 ````
 
+#### Order and Identifiers
+
 Be aware, that the part definitions have to be in the same order they appear in the template markup. In large and
 complex elements, this can be very tricky. To solve this problem, you can give a unique identifier to each part. Set the
 identifier with the `withId(id)` method and use the same identifier as value in the `data-bsi-element-part` attribute in
@@ -168,6 +170,31 @@ The rendered template in the design ZIP would then look like this:
   </div>
 </section>
 ````
+
+#### Custom Content Element Parts
+
+In case you hava to use a custom/non-standard or project specific content element part, use a raw part:
+
+````javascript
+const {cx} = require('@bsi-cx/design-build');
+
+module.exports = cx.contentElement
+  .withElementId('chart')
+  .withLabel('Chart')
+  .withFile(require('./template.twig'))
+  .withParts(
+    cx.part.plainText
+      .withId('6849e817-c96d-42aa-a0a8-0d2f2410197e')
+      .withLabel('Subtitle'),
+    cx.part.raw('chart')
+      .withId('22235837-cf9e-49e9-8918-294b22e2854d')
+      .withLabel('Chart')
+      .withProperty('type', 'pie')
+      .withProperty('data', [24, 32, 42]));
+````
+
+You can pass your own properties by using the `withProperty(name, value)` method. The value must be 
+[JSON serializable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
 
 ### Dropzones
 
