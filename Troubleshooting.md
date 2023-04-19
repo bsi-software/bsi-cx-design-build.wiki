@@ -63,3 +63,55 @@ element.withElementId('two-column')
 ````
 
 The trick is to export the unspecified content element object as early as possible and then finish the specification afterwards.
+
+
+## Preview Image
+
+If CX version 22.0.48 or older is in use, the path to the preview image of a design is not validated correctly when uploading to CX. This issue occurs when the path to the preview image in `design.js` is specified in the following way:
+
+````javascript
+// design.js
+
+const {cx, Locale} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  // ...
+  .withPreviewImage(require('./preview.png'))
+  // ...
+````
+To avoid this, the following workaround can be used:
+
+In `webpack.config.js` copy the preview image to a path without `./` in the beginning of the path.
+
+````javascript
+// webpack.config.js
+
+const {BuildConfig, WebpackConfigBuilder, Version, DesignType, ModuleConfig} = require('@bsi-cx/design-build');
+
+module.exports = WebpackConfigBuilder.fromConfigs(
+    new BuildConfig()
+    // ...
+    .withAdditionalFilesToCopy({
+        from: path.resolve(
+            __dirname,
+            'templates',
+            'landingpage',
+            'preview.png'
+        ),
+        to: 'static/preview.png',
+     })
+     // ...
+````
+
+In `design.js` adjust the path without `require()` as follows:
+
+````javascript
+// design.js
+
+const {cx, Locale} = require('@bsi-cx/design-build');
+
+module.exports = cx.design
+  // ...
+  .withPreviewImage('static/preview.png')
+  // ...
+````
