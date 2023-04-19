@@ -63,6 +63,7 @@
 # [[Troubleshooting]]
 
 [[Feature Matrix|Troubleshooting#feature-matrix]]<br/>
-[[Circular Dependencies|Troubleshooting#circular-dependencies]]
+[[Circular Dependencies|Troubleshooting#circular-dependencies]]<br/>
+[[Preview Image|Troubleshooting#preview-image]]
 
 # [[Contributing]]
