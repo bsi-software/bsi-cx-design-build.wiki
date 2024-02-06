@@ -188,11 +188,10 @@ The example above will produce two designs: One for BSI CX 22.0 and one for BSI 
 
 ## Customize the Assets Filename
 
-By default, static assets are written to the `static` folder and contain the `contenthash` in the filename. You can
+By default, static assets are written to the `static` folder and contain the `pathhash` in the filename. The `pathhas` as hash built on the file location (incl. filename) of the file. In earlier versions of the design build, it used to be the `contenthash` of _webpack_. You can
 customize this behaviour using the `withAssetResourceRuleFilename(assetResourceRuleFilename)` method on a `BuildConfig`
-object. The method accepts a `string` or a `function` (which must return a string). Checkout
-the [Webpack docs](https://webpack.js.org/configuration/output/#outputassetmodulefilename) for details. The internal
-default value equals to `static/[name]-[contenthash][ext]`.
+object. The method accepts a `string` with a custom file path. The internal
+default value equals to `static/[name]-[pathhash][ext]`. In order to be accepted, the `assetResourceRuleFilename` must contain `[name]`, `[ext]` and one of the hashing routines (`[pathhash]` or `[contenthash]`)
 
 ````javascript
 const path = require('path')
@@ -204,7 +203,7 @@ module.exports = WebpackConfigBuilder.fromConfigs(
     .withName('landingpage')
     .withVersion('1.0.0')
     .withRootPath(path.resolve(__dirname, 'templates', 'landingpage'))
-    .withAssetResourceRuleFilename('static/[name]-[contenthash][ext]')
+    .withAssetResourceRuleFilename('static/[name]-[pathhash][ext]')
 );
 ````
 
